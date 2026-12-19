@@ -165,7 +165,7 @@
     {
       "name": "flu-seasons",
       "title": "This flu season has started slower than last: 17% of samples positive in mid-December, against 41% a year ago",
-      "description": "EU/EEA share of primary care sentinel samples testing positive for influenza, per cent, by week of season (week 1 is early October), seasons 2022/23 to 2026/27 (ECDC ERVISS). The latest weeks are provisional.",
+      "description": "EU/EEA share of primary care sentinel samples testing positive for influenza, per cent, by week of season (week 1 is early October), seasons 2022/23 to 2026/27 (ECDC ERVISS). The latest weeks are provisional. The current season is in red, earlier seasons in grey.",
       "resources": [
         "sentinel-positivity"
       ],
@@ -176,6 +176,15 @@
         "transform": [
           {
             "filter": "datum.country == 'EU/EEA' && datum.pathogen == 'Influenza' && datum.type == 'Influenza' && datum.season >= '2022/23'"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "season",
+                "as": "latest_season"
+              }
+            ]
           },
           {
             "calculate": "toNumber(datum.positivity_pct)",
@@ -212,25 +221,11 @@
             }
           },
           "color": {
-            "field": "season",
-            "type": "nominal",
-            "title": "Season",
-            "scale": {
-              "domain": [
-                "2022/23",
-                "2023/24",
-                "2024/25",
-                "2025/26",
-                "2026/27"
-              ],
-              "range": [
-                "#cbd5e1",
-                "#94a3b8",
-                "#64748b",
-                "#f59e0b",
-                "#b91c1c"
-              ]
-            }
+            "condition": {
+              "test": "datum.season == datum.latest_season",
+              "value": "#b91c1c"
+            },
+            "value": "#9ca3af"
           },
           "tooltip": [
             {
@@ -254,10 +249,21 @@
           ],
           "strokeWidth": {
             "condition": {
-              "test": "datum.season == '2026/27'",
+              "test": "datum.season == datum.latest_season",
               "value": 3.5
             },
             "value": 1.5
+          },
+          "detail": {
+            "field": "season",
+            "type": "nominal"
+          },
+          "opacity": {
+            "condition": {
+              "test": "datum.season == datum.latest_season",
+              "value": 1
+            },
+            "value": 0.7
           }
         }
       }
