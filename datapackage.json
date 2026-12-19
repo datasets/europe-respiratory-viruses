@@ -1,0 +1,267 @@
+{
+  "name": "europe-respiratory-viruses",
+  "title": "Flu, RSV and COVID-19 in Europe, Weekly by Country",
+  "description": "This winter's flu season in Europe has started slower than last year's: in mid-December 17% of samples from patients seen by sentinel GPs tested positive for influenza, against 41% a year earlier. Weekly test positivity for influenza (by type and subtype), RSV and SARS-CoV-2, and consultation rates for influenza-like and acute respiratory illness by age, for 29 countries and the EU/EEA since mid-2022, from ECDC's European Respiratory Virus Surveillance Summary (ERVISS). Updated weekly.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 (ECDC copyright policy); credit ECDC"
+    }
+  ],
+  "sources": [
+    {
+      "title": "European Centre for Disease Prevention and Control (ECDC), ERVISS weekly data (sentinelTestsDetectionsPositivity.csv, ILIARIRates.csv)",
+      "path": "https://github.com/EU-ECDC/Respiratory_viruses_weekly_data"
+    },
+    {
+      "title": "ERVISS",
+      "path": "https://erviss.org/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "resources": [
+    {
+      "name": "sentinel-positivity",
+      "path": "data/sentinel-positivity.csv",
+      "title": "Weekly samples tested and positive for influenza, RSV and SARS-CoV-2 in primary care sentinel surveillance",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "week",
+          "pathogen",
+          "type",
+          "subtype"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country, or EU/EEA for ECDC's aggregate of reporting countries."
+          },
+          {
+            "name": "week",
+            "type": "string",
+            "description": "ISO week, as YYYY-Www."
+          },
+          {
+            "name": "week_start",
+            "type": "date",
+            "description": "Monday of the ISO week."
+          },
+          {
+            "name": "season",
+            "type": "string",
+            "description": "Respiratory virus season, from ISO week 40 to week 39 of the next year (e.g. 2025/26)."
+          },
+          {
+            "name": "season_week",
+            "type": "integer",
+            "description": "Week of the season: 1 is ISO week 40."
+          },
+          {
+            "name": "pathogen",
+            "type": "string",
+            "description": "Influenza, RSV or SARS-CoV-2."
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "Pathogen, or its type (Influenza A, Influenza B, Influenza untyped, RSV-A, RSV-B, RSV untyped); a row where type equals pathogen is the total."
+          },
+          {
+            "name": "subtype",
+            "type": "string",
+            "description": "Influenza subtype or lineage (A(H1)pdm09, A(H3), A (unknown), B/Vic, B/Yam, B (unknown)); total for pathogen and type totals."
+          },
+          {
+            "name": "tests",
+            "type": "integer",
+            "description": "Sentinel samples tested for the pathogen (given on total rows)."
+          },
+          {
+            "name": "detections",
+            "type": "integer",
+            "description": "Samples positive for the pathogen, type or subtype."
+          },
+          {
+            "name": "positivity_pct",
+            "type": "number",
+            "description": "Share of tested samples that were positive, per cent (given on total rows)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "consultation-rates",
+      "path": "data/consultation-rates.csv",
+      "title": "Weekly GP consultation rates for influenza-like illness (ILI) and acute respiratory infection (ARI), by age",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "week",
+          "syndrome",
+          "age"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country, or EU/EEA for ECDC's aggregate of reporting countries."
+          },
+          {
+            "name": "week",
+            "type": "string",
+            "description": "ISO week, as YYYY-Www."
+          },
+          {
+            "name": "week_start",
+            "type": "date",
+            "description": "Monday of the ISO week."
+          },
+          {
+            "name": "season",
+            "type": "string",
+            "description": "Respiratory virus season, from ISO week 40 to week 39 of the next year (e.g. 2025/26)."
+          },
+          {
+            "name": "season_week",
+            "type": "integer",
+            "description": "Week of the season: 1 is ISO week 40."
+          },
+          {
+            "name": "syndrome",
+            "type": "string",
+            "description": "ILI (influenza-like illness) or ARI (acute respiratory infection), as defined by the EU case definitions."
+          },
+          {
+            "name": "age",
+            "type": "string",
+            "description": "Age group: 0-4, 5-14, 15-64, 65+ or total."
+          },
+          {
+            "name": "rate",
+            "type": "number",
+            "description": "Consultations for the syndrome, in the unit given."
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "per 100,000 population for most countries; per 100 consultations for Cyprus, Luxembourg and Malta; per 100,000 consultations for Finland."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "flu-seasons",
+      "title": "This flu season has started slower than last: 17% of samples positive in mid-December, against 41% a year ago",
+      "description": "EU/EEA share of primary care sentinel samples testing positive for influenza, per cent, by week of season (week 1 is early October), seasons 2022/23 to 2026/27 (ECDC ERVISS). The latest weeks are provisional.",
+      "resources": [
+        "sentinel-positivity"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "datum.country == 'EU/EEA' && datum.pathogen == 'Influenza' && datum.type == 'Influenza' && datum.season >= '2022/23'"
+          },
+          {
+            "calculate": "toNumber(datum.positivity_pct)",
+            "as": "pct"
+          },
+          {
+            "calculate": "toNumber(datum.season_week)",
+            "as": "sw"
+          }
+        ],
+        "mark": {
+          "type": "line"
+        },
+        "encoding": {
+          "x": {
+            "field": "sw",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                1,
+                52
+              ]
+            },
+            "axis": {
+              "title": "Week of season (1 = early October)",
+              "tickCount": 13
+            }
+          },
+          "y": {
+            "field": "pct",
+            "type": "quantitative",
+            "axis": {
+              "title": "Samples positive for flu (%)"
+            }
+          },
+          "color": {
+            "field": "season",
+            "type": "nominal",
+            "title": "Season",
+            "scale": {
+              "domain": [
+                "2022/23",
+                "2023/24",
+                "2024/25",
+                "2025/26",
+                "2026/27"
+              ],
+              "range": [
+                "#cbd5e1",
+                "#94a3b8",
+                "#64748b",
+                "#f59e0b",
+                "#b91c1c"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "season",
+              "title": "Season"
+            },
+            {
+              "field": "week",
+              "title": "Week"
+            },
+            {
+              "field": "pct",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "% positive"
+            },
+            {
+              "field": "tests",
+              "title": "Samples tested"
+            }
+          ],
+          "strokeWidth": {
+            "condition": {
+              "test": "datum.season == '2026/27'",
+              "value": 3.5
+            },
+            "value": 1.5
+          }
+        }
+      }
+    }
+  ],
+  "status": "monitored"
+}
