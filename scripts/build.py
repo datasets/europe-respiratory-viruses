@@ -57,34 +57,64 @@ def ili_key(r):
     return (r["countryname"], r["yearweek"], r["indicator"].replace("consultationrate", ""), r["age"])
 
 
+_texts = {}
+
+
+def text_at(path, sha):
+    if (path, sha) not in _texts:
+        _texts[(path, sha)] = get(f"https://raw.githubusercontent.com/{REPO}/{sha}/{path}")
+    return _texts[(path, sha)]
+
+
 def resolve(path, keyfn, shas, i=0):
-    """Release shas[i] of an ERVISS file as {key: value}, with doubled rows resolved.
+    """Release shas[i] of an ERVISS file as ({key: value}, base), with doubled rows resolved.
 
     A doubled row whose two values agree is kept once. Where they differ, one is the previous release's value
     and the other the revision, so we keep the one that differs from the previous release, itself resolved
-    the same way (recursing back to a release without doubled rows)."""
-    text = get(f"https://raw.githubusercontent.com/{REPO}/{shas[i]}/{path}")
+    the same way, recursing back to a release without doubled rows (base, also returned). Commits that
+    republish an identical file are skipped. The build stops rather than guess if many kept values revert to
+    the value in base or in the release before the previous one while the previous release had moved on: that
+    pattern would mean ECDC's old copy is not simply the previous release, and needs a look."""
+    text = text_at(path, shas[i])
     groups = defaultdict(list)
     for r in csv.DictReader(io.StringIO(text)):
         groups[keyfn(r)].append(num(r["value"]))
     conflicts = {k for k, v in groups.items() if len(set(v)) > 1}
     out = {k: v[0] for k, v in groups.items() if k not in conflicts}
+    base = out
     if conflicts:
-        if i + 1 >= len(shas):
+        j = i + 1
+        while j < len(shas) and text_at(path, shas[j]) == text:
+            j += 1
+        if j >= len(shas):
             raise SystemExit(f"{path}: doubled rows go back further than {len(shas)} releases")
-        prev = resolve(path, keyfn, shas, i + 1)
+        prev, base = resolve(path, keyfn, shas, j)
+        # the release before the previous one, to catch an old copy older than the previous release
+        m = j + 1
+        while m < len(shas) and text_at(path, shas[m]) == text_at(path, shas[j]):
+            m += 1
+        older = resolve(path, keyfn, shas, m)[0] if m < len(shas) else {}
+        reverts = []
         for k in conflicts:
             distinct = list(dict.fromkeys(groups[k]))
             new = [v for v in distinct if v != prev.get(k)]
             if len(distinct) != 2 or len(new) != 1:
                 raise SystemExit(f"{path}: cannot resolve doubled row {k}: {groups[k]}, previous {prev.get(k)!r}")
+            if any(k in ref and new[0] == ref[k] and prev.get(k) != ref[k] for ref in (base, older)):
+                reverts.append(k)
             out[k] = new[0]
+        # A few revisions back to an earlier value are normal; most of them would mean the old copy is not the
+        # previous release (e.g. a frozen older copy), so the kept values would be stale.
+        if reverts:
+            print(f"{path} @ {shas[i][:7]}: {len(reverts)} kept values equal an earlier release's, e.g. {reverts[0]}")
+        if len(reverts) >= 20 and len(reverts) > 0.1 * len(conflicts):
+            raise SystemExit(f"{path}: {len(reverts)} of {len(conflicts)} doubled rows would revert to earlier values; check ECDC's files")
     print(f"{path} @ {shas[i][:7]}: {sum(map(len, groups.values()))} rows, {len(out)} unique, {len(conflicts)} revisions chosen")
-    return out
+    return out, base
 
 
 def load(path, keyfn):
-    return resolve(path, keyfn, releases(path))
+    return resolve(path, keyfn, releases(path))[0]
 
 
 def week_info(yw):
