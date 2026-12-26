@@ -2,9 +2,9 @@ This winter's flu season in Europe has started slower than last year's. In the w
 
 ## What stands out
 
-- **A different flu this year.** In the first 11 weeks of this season, from early October, almost all subtyped influenza A detections were A(H1)pdm09 (about 1,800, against 110 for H3); in the same weeks last season H3 led, 3,700 to 1,200.
+- **A different flu this year.** In the first 12 weeks of this season, from early October, almost all subtyped influenza A detections were A(H1)pdm09 (about 2,500, against 130 for H3); in the same weeks last season H3 led, 5,000 to 1,500.
 - **COVID-19 is more common than a year ago.** 13% of sentinel samples were positive for SARS-CoV-2 in the week to 20 December, against 4% a year earlier. RSV was low in both years, at 4% to 5%.
-- **Flu seasons peak at similar heights but at different times**: 39% to 48% of samples positive at the peak, reached in late December in 2022/23, 2023/24 and 2025/26 but not until late January in 2024/25.
+- **Flu seasons peak at similar heights but at different times**: 39% to 47% of samples positive at the peak, reached in late December in 2022/23, 2023/24 and 2025/26 but not until late January in 2024/25.
 
 ## Data
 
