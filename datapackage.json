@@ -1,7 +1,7 @@
 {
   "name": "europe-respiratory-viruses",
   "title": "Flu, RSV and COVID-19 in Europe, Weekly by Country",
-  "description": "This winter's flu season in Europe has started slower than last year's: in mid-December about one in five samples from patients seen by sentinel GPs tested positive for influenza, against two in five a year earlier. Weekly test positivity for influenza (by type and subtype), RSV and SARS-CoV-2, and consultation rates for influenza-like and acute respiratory illness by age, for 29 countries and the EU/EEA since mid-2022, from ECDC's European Respiratory Virus Surveillance Summary (ERVISS). Updated weekly.",
+  "description": "This winter's flu season in Europe has started slower than last year's: in the week to 20 December about one in four samples from patients seen by sentinel GPs tested positive for influenza, against two in five a year earlier. Weekly test positivity for influenza (by type and subtype), RSV and SARS-CoV-2, and consultation rates for influenza-like and acute respiratory illness by age, for 29 countries and the EU/EEA since mid-2022, from ECDC's European Respiratory Virus Surveillance Summary (ERVISS). Updated weekly.",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -164,7 +164,7 @@
   "views": [
     {
       "name": "flu-seasons",
-      "title": "This flu season has started slower than last: one in five samples positive in mid-December, against two in five a year ago",
+      "title": "This flu season has started slower than last: one in four samples positive in the week to 20 December, against two in five a year ago",
       "description": "EU/EEA share of primary care sentinel samples testing positive for influenza, per cent, by week of season (week 1 is early October), seasons 2022/23 to 2026/27 (ECDC ERVISS). The latest weeks are provisional. The current season is in red, earlier seasons in grey.",
       "resources": [
         "sentinel-positivity"

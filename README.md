@@ -1,10 +1,10 @@
-This winter's flu season in Europe has started slower than last year's. In mid-December about one in five samples from patients seen by sentinel GPs across the EU/EEA tested positive for influenza, against about two in five at the same point a year earlier, when an early H3N2 season peaked at 47% just before Christmas. Recent weeks are revised as more results come in. This dataset gives weekly test results for influenza, RSV and SARS-CoV-2, and GP consultation rates for flu-like and acute respiratory illness, for 29 European countries and the EU/EEA since mid-2022, from the European Centre for Disease Prevention and Control (ECDC).
+This winter's flu season in Europe has started slower than last year's. In the week to 20 December 2026 about one in four samples from patients seen by sentinel GPs across the EU/EEA tested positive for influenza, against about two in five at the same point a year earlier, when an early H3N2 season peaked at 47% in Christmas week. Recent weeks are revised as more results come in. This dataset gives weekly test results for influenza, RSV and SARS-CoV-2, and GP consultation rates for flu-like and acute respiratory illness, for 29 European countries and the EU/EEA since mid-2022, from the European Centre for Disease Prevention and Control (ECDC).
 
 ## What stands out
 
-- **A different flu this year.** In the first 11 weeks of this season, from early October, almost all subtyped influenza A detections were A(H1)pdm09 (1,540, against 105 for H3); in the same weeks last season H3 led, 3,800 to 1,200.
-- **COVID-19 is more common than a year ago.** 12% of sentinel samples were positive for SARS-CoV-2 in the week to 13 December, against 6% a year earlier. RSV was low in both years, at about 3%.
-- **Flu seasons peak at similar heights but at different times**: 39% to 47% of samples positive at the peak, reached in late December in 2022/23, 2023/24 and 2025/26 but not until late January in 2024/25.
+- **A different flu this year.** In the first 11 weeks of this season, from early October, almost all subtyped influenza A detections were A(H1)pdm09 (about 1,800, against 110 for H3); in the same weeks last season H3 led, 3,700 to 1,200.
+- **COVID-19 is more common than a year ago.** 13% of sentinel samples were positive for SARS-CoV-2 in the week to 20 December, against 4% a year earlier. RSV was low in both years, at 4% to 5%.
+- **Flu seasons peak at similar heights but at different times**: 39% to 48% of samples positive at the peak, reached in late December in 2022/23, 2023/24 and 2025/26 but not until late January in 2024/25.
 
 ## Data
 
@@ -21,4 +21,4 @@ European Centre for Disease Prevention and Control, [European Respiratory Virus 
 
 ## Upkeep
 
-Updated weekly. A GitHub Actions job runs every Saturday, after ECDC's Thursday or Friday release, rebuilds both files with `python3 scripts/build.py`, runs a data check (no empty, shrunken or reshaped files) and commits to the main branch if it passes. The figures quoted above are for the week to 13 December 2026 and will date as the season goes on.
+Updated weekly. A GitHub Actions job runs every Saturday, after ECDC's Thursday or Friday release, rebuilds both files with `python3 scripts/build.py`, runs a data check (no empty, shrunken or reshaped files) and commits to the main branch if it passes. The figures quoted above are for the week to 20 December 2026 and will date as the season goes on.
